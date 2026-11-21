@@ -1,0 +1,60 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Large generated datasets and files
+data/bronze/
+data/silver/
+data/gold/
+data/demo/
+data/rdf/
+knowledge_graph/
+*.parquet
+*.csv
+*.ttl
+*.db
+*.dump
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Python test cache
+.pytest_cache/
+.coverage
+
+# Local datasets and runtime logs
+data/
+logs/
+
+
+# Old ontology backups
+ontology/backup/
+

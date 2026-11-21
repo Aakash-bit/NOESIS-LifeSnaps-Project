@@ -1,0 +1,200 @@
+File: data\raw\daily\daily_fitbit_sema_df_unprocessed.csv
+Rows: 7410
+Columns: 63
+
+COLUMN NAMES
+Unnamed: 0
+id
+date
+nightly_temperature
+nremhr
+rmssd
+spo2
+full_sleep_breathing_rate
+stress_score
+sleep_points_percentage
+exertion_points_percentage
+responsiveness_points_percentage
+daily_temperature_variation
+badgeType
+calories
+filteredDemographicVO2Max
+distance
+activityType
+bpm
+lightly_active_minutes
+moderately_active_minutes
+very_active_minutes
+sedentary_minutes
+mindfulness_session
+scl_avg
+resting_hr
+sleep_duration
+minutesToFallAsleep
+minutesAsleep
+minutesAwake
+minutesAfterWakeup
+sleep_efficiency
+sleep_deep_ratio
+sleep_wake_ratio
+sleep_light_ratio
+sleep_rem_ratio
+steps
+minutes_in_default_zone_1
+minutes_below_default_zone_1
+minutes_in_default_zone_2
+minutes_in_default_zone_3
+age
+gender
+bmi
+step_goal
+min_goal
+max_goal
+step_goal_label
+ALERT
+HAPPY
+NEUTRAL
+RESTED/RELAXED
+SAD
+TENSE/ANXIOUS
+TIRED
+ENTERTAINMENT
+GYM
+HOME
+HOME_OFFICE
+OTHER
+OUTDOORS
+TRANSIT
+WORK/SCHOOL
+
+DATA TYPES
+Unnamed: 0                            int64
+id                                      str
+date                                    str
+nightly_temperature                 float64
+nremhr                              float64
+rmssd                               float64
+spo2                                float64
+full_sleep_breathing_rate           float64
+stress_score                        float64
+sleep_points_percentage             float64
+exertion_points_percentage          float64
+responsiveness_points_percentage    float64
+daily_temperature_variation         float64
+badgeType                               str
+calories                            float64
+filteredDemographicVO2Max           float64
+distance                            float64
+activityType                            str
+bpm                                 float64
+lightly_active_minutes              float64
+moderately_active_minutes           float64
+very_active_minutes                 float64
+sedentary_minutes                   float64
+mindfulness_session                  object
+scl_avg                             float64
+resting_hr                          float64
+sleep_duration                      float64
+minutesToFallAsleep                 float64
+minutesAsleep                       float64
+minutesAwake                        float64
+minutesAfterWakeup                  float64
+sleep_efficiency                    float64
+sleep_deep_ratio                    float64
+sleep_wake_ratio                    float64
+sleep_light_ratio                   float64
+sleep_rem_ratio                     float64
+steps                               float64
+minutes_in_default_zone_1           float64
+minutes_below_default_zone_1        float64
+minutes_in_default_zone_2           float64
+minutes_in_default_zone_3           float64
+age                                     str
+gender                                  str
+bmi                                     str
+step_goal                               str
+min_goal                            float64
+max_goal                            float64
+step_goal_label                         str
+ALERT                               float64
+HAPPY                               float64
+NEUTRAL                             float64
+RESTED/RELAXED                      float64
+SAD                                 float64
+TENSE/ANXIOUS                       float64
+TIRED                               float64
+ENTERTAINMENT                       float64
+GYM                                 float64
+HOME                                float64
+HOME_OFFICE                         float64
+OTHER                               float64
+OUTDOORS                            float64
+TRANSIT                             float64
+WORK/SCHOOL                         float64
+
+MISSING VALUES
+Unnamed: 0                             0
+id                                     0
+date                                   0
+nightly_temperature                 4051
+nremhr                              4935
+rmssd                               4935
+spo2                                6140
+full_sleep_breathing_rate           4915
+stress_score                        5534
+sleep_points_percentage             5534
+exertion_points_percentage          5534
+responsiveness_points_percentage    5534
+daily_temperature_variation         4106
+badgeType                           6895
+calories                             750
+filteredDemographicVO2Max           2617
+distance                            2633
+activityType                        5197
+bpm                                 2606
+lightly_active_minutes               327
+moderately_active_minutes            327
+very_active_minutes                  327
+sedentary_minutes                    327
+mindfulness_session                  299
+scl_avg                             7030
+resting_hr                          2988
+sleep_duration                      3859
+minutesToFallAsleep                 3859
+minutesAsleep                       3859
+minutesAwake                        3859
+minutesAfterWakeup                  3859
+sleep_efficiency                    3859
+sleep_deep_ratio                    4116
+sleep_wake_ratio                    4116
+sleep_light_ratio                   4116
+sleep_rem_ratio                     4116
+steps                               2633
+minutes_in_default_zone_1           2602
+minutes_below_default_zone_1        2602
+minutes_in_default_zone_2           2602
+minutes_in_default_zone_3           2602
+age                                  614
+gender                               370
+bmi                                  614
+step_goal                           5497
+min_goal                            5497
+max_goal                            5497
+step_goal_label                     5495
+ALERT                               5120
+HAPPY                               5120
+NEUTRAL                             5120
+RESTED/RELAXED                      5120
+SAD                                 5120
+TENSE/ANXIOUS                       5120
+TIRED                               5120
+ENTERTAINMENT                       5120
+GYM                                 5120
+HOME                                5120
+HOME_OFFICE                         5120
+OTHER                               5120
+OUTDOORS                            5120
+TRANSIT                             5120
+WORK/SCHOOL                         5120
+
+DUPLICATE ROWS: 0

@@ -1,0 +1,315 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/kisho/ontologies/2026/10/untitled-ontology-3/"
+     xml:base="http://www.semanticweb.org/kisho/ontologies/2026/10/untitled-ontology-3/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:foaf="http://xmlns.com/foaf/0.1/"
+     xmlns:prov="http://www.w3.org/ns/prov#"
+     xmlns:qudt="http://qudt.org/schema/qudt/"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+     xmlns:vaem="http://www.linkedmodel.org/schema/vaem#"
+     xmlns:vann="http://purl.org/vocab/vann/"
+     xmlns:voag="http://voag.linkedmodel.org/schema/voag#"
+     xmlns:dtype="http://www.linkedmodel.org/schema/dtype#"
+     xmlns:terms="http://purl.org/dc/terms/"
+     xmlns:schema="http://schema.org/">
+    <owl:Ontology rdf:about="http://noesis-project.org/ontology">
+        <owl:imports rdf:resource="http://qudt.org/3.5.3/qudt-all"/>
+        <owl:imports rdf:resource="http://www.w3.org/2006/time#2016"/>
+        <owl:imports rdf:resource="http://www.w3.org/ns/prov-o-20130430"/>
+        <owl:imports rdf:resource="http://www.w3.org/ns/ssn/"/>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://noesis-project.org/ontology#belongsToDataset -->
+
+    <owl:ObjectProperty rdf:about="http://noesis-project.org/ontology#belongsToDataset">
+        <rdfs:domain rdf:resource="http://noesis-project.org/ontology#Activity"/>
+        <rdfs:range rdf:resource="http://noesis-project.org/ontology#Dataset"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://noesis-project.org/ontology#hasDailyActivity -->
+
+    <owl:ObjectProperty rdf:about="http://noesis-project.org/ontology#hasDailyActivity">
+        <rdfs:domain rdf:resource="http://noesis-project.org/ontology#Participant"/>
+        <rdfs:range rdf:resource="http://noesis-project.org/ontology#DailyActivity"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://noesis-project.org/ontology#hasHourlyActivity -->
+
+    <owl:ObjectProperty rdf:about="http://noesis-project.org/ontology#hasHourlyActivity">
+        <rdfs:domain rdf:resource="http://noesis-project.org/ontology#Participant"/>
+        <rdfs:range rdf:resource="http://noesis-project.org/ontology#HourlyActivity"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://noesis-project.org/ontology#hasMeasurement -->
+
+    <owl:ObjectProperty rdf:about="http://noesis-project.org/ontology#hasMeasurement">
+        <rdfs:domain rdf:resource="http://noesis-project.org/ontology#Activity"/>
+        <rdfs:range rdf:resource="http://noesis-project.org/ontology#Measurement"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://noesis-project.org/ontology#hasObservation -->
+
+    <owl:ObjectProperty rdf:about="http://noesis-project.org/ontology#hasObservation">
+        <rdfs:domain rdf:resource="http://noesis-project.org/ontology#Activity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://noesis-project.org/ontology#recordedAt -->
+
+    <owl:ObjectProperty rdf:about="http://noesis-project.org/ontology#recordedAt">
+        <rdfs:domain rdf:resource="http://noesis-project.org/ontology#Activity"/>
+        <rdfs:range rdf:resource="http://noesis-project.org/ontology#TimeRecord"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://noesis-project.org/ontology#wasProcessedBy -->
+
+    <owl:ObjectProperty rdf:about="http://noesis-project.org/ontology#wasProcessedBy">
+        <rdfs:domain rdf:resource="http://noesis-project.org/ontology#Dataset"/>
+        <rdfs:range rdf:resource="http://noesis-project.org/ontology#DataProcessingActivity"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://qudt.org/schema/qudt/hasQuantityKind -->
+
+    <rdf:Description rdf:about="http://qudt.org/schema/qudt/hasQuantityKind">
+        <rdfs:domain rdf:resource="http://noesis-project.org/ontology#Measurement"/>
+    </rdf:Description>
+    
+
+
+    <!-- http://qudt.org/schema/qudt/hasUnit -->
+
+    <rdf:Description rdf:about="http://qudt.org/schema/qudt/hasUnit">
+        <rdfs:domain rdf:resource="http://noesis-project.org/ontology#Measurement"/>
+        <rdfs:range rdf:resource="http://qudt.org/schema/qudt/Unit"/>
+    </rdf:Description>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://noesis-project.org/ontology#calorieValue -->
+
+    <owl:DatatypeProperty rdf:about="http://noesis-project.org/ontology#calorieValue">
+        <rdfs:domain rdf:resource="http://noesis-project.org/ontology#ActivityMeasurement"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://noesis-project.org/ontology#distanceValue -->
+
+    <owl:DatatypeProperty rdf:about="http://noesis-project.org/ontology#distanceValue">
+        <rdfs:domain rdf:resource="http://noesis-project.org/ontology#ActivityMeasurement"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://noesis-project.org/ontology#heartRateValue -->
+
+    <owl:DatatypeProperty rdf:about="http://noesis-project.org/ontology#heartRateValue">
+        <rdfs:domain rdf:resource="http://noesis-project.org/ontology#HeartRateMeasurement"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://noesis-project.org/ontology#measurementCount -->
+
+    <owl:DatatypeProperty rdf:about="http://noesis-project.org/ontology#measurementCount">
+        <rdfs:domain rdf:resource="http://noesis-project.org/ontology#Activity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://noesis-project.org/ontology#participantId -->
+
+    <owl:DatatypeProperty rdf:about="http://noesis-project.org/ontology#participantId">
+        <rdfs:domain rdf:resource="http://noesis-project.org/ontology#Participant"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://noesis-project.org/ontology#qualityStatus -->
+
+    <owl:DatatypeProperty rdf:about="http://noesis-project.org/ontology#qualityStatus">
+        <rdfs:domain rdf:resource="http://noesis-project.org/ontology#Measurement"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://noesis-project.org/ontology#sleepDuration -->
+
+    <owl:DatatypeProperty rdf:about="http://noesis-project.org/ontology#sleepDuration">
+        <rdfs:domain rdf:resource="http://noesis-project.org/ontology#SleepRecord"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://noesis-project.org/ontology#stepCount -->
+
+    <owl:DatatypeProperty rdf:about="http://noesis-project.org/ontology#stepCount">
+        <rdfs:domain rdf:resource="http://noesis-project.org/ontology#ActivityMeasurement"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://noesis-project.org/ontology#Activity -->
+
+    <owl:Class rdf:about="http://noesis-project.org/ontology#Activity"/>
+    
+
+
+    <!-- http://noesis-project.org/ontology#ActivityMeasurement -->
+
+    <owl:Class rdf:about="http://noesis-project.org/ontology#ActivityMeasurement">
+        <rdfs:subClassOf rdf:resource="http://noesis-project.org/ontology#Measurement"/>
+    </owl:Class>
+    
+
+
+    <!-- http://noesis-project.org/ontology#CalorieMeasurement -->
+
+    <owl:Class rdf:about="http://noesis-project.org/ontology#CalorieMeasurement">
+        <rdfs:subClassOf rdf:resource="http://noesis-project.org/ontology#ActivityMeasurement"/>
+    </owl:Class>
+    
+
+
+    <!-- http://noesis-project.org/ontology#DailyActivity -->
+
+    <owl:Class rdf:about="http://noesis-project.org/ontology#DailyActivity">
+        <rdfs:subClassOf rdf:resource="http://noesis-project.org/ontology#Activity"/>
+    </owl:Class>
+    
+
+
+    <!-- http://noesis-project.org/ontology#DataProcessingActivity -->
+
+    <owl:Class rdf:about="http://noesis-project.org/ontology#DataProcessingActivity"/>
+    
+
+
+    <!-- http://noesis-project.org/ontology#Dataset -->
+
+    <owl:Class rdf:about="http://noesis-project.org/ontology#Dataset"/>
+    
+
+
+    <!-- http://noesis-project.org/ontology#DistanceMeasurement -->
+
+    <owl:Class rdf:about="http://noesis-project.org/ontology#DistanceMeasurement">
+        <rdfs:subClassOf rdf:resource="http://noesis-project.org/ontology#ActivityMeasurement"/>
+    </owl:Class>
+    
+
+
+    <!-- http://noesis-project.org/ontology#HeartRateMeasurement -->
+
+    <owl:Class rdf:about="http://noesis-project.org/ontology#HeartRateMeasurement">
+        <rdfs:subClassOf rdf:resource="http://noesis-project.org/ontology#ActivityMeasurement"/>
+    </owl:Class>
+    
+
+
+    <!-- http://noesis-project.org/ontology#HourlyActivity -->
+
+    <owl:Class rdf:about="http://noesis-project.org/ontology#HourlyActivity">
+        <rdfs:subClassOf rdf:resource="http://noesis-project.org/ontology#Activity"/>
+    </owl:Class>
+    
+
+
+    <!-- http://noesis-project.org/ontology#Measurement -->
+
+    <owl:Class rdf:about="http://noesis-project.org/ontology#Measurement"/>
+    
+
+
+    <!-- http://noesis-project.org/ontology#Participant -->
+
+    <owl:Class rdf:about="http://noesis-project.org/ontology#Participant"/>
+    
+
+
+    <!-- http://noesis-project.org/ontology#SleepRecord -->
+
+    <owl:Class rdf:about="http://noesis-project.org/ontology#SleepRecord">
+        <rdfs:subClassOf rdf:resource="http://noesis-project.org/ontology#ActivityMeasurement"/>
+    </owl:Class>
+    
+
+
+    <!-- http://noesis-project.org/ontology#StepCount -->
+
+    <owl:Class rdf:about="http://noesis-project.org/ontology#StepCount">
+        <rdfs:subClassOf rdf:resource="http://noesis-project.org/ontology#ActivityMeasurement"/>
+    </owl:Class>
+    
+
+
+    <!-- http://noesis-project.org/ontology#TimeRecord -->
+
+    <owl:Class rdf:about="http://noesis-project.org/ontology#TimeRecord"/>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

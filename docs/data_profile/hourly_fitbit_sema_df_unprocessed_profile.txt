@@ -1,0 +1,128 @@
+File: data\raw\hourly\hourly_fitbit_sema_df_unprocessed.csv
+Rows: 159508
+Columns: 39
+
+COLUMN NAMES
+Unnamed: 0
+id
+date
+hour
+temperature
+badgeType
+calories
+distance
+activityType
+bpm
+mindfulness_session
+scl_avg
+steps
+minutes_in_default_zone_1
+minutes_below_default_zone_1
+minutes_in_default_zone_2
+minutes_in_default_zone_3
+age
+gender
+bmi
+step_goal
+min_goal
+max_goal
+step_goal_label
+ALERT
+HAPPY
+NEUTRAL
+RESTED/RELAXED
+SAD
+TENSE/ANXIOUS
+TIRED
+ENTERTAINMENT
+GYM
+HOME
+HOME_OFFICE
+OTHER
+OUTDOORS
+TRANSIT
+WORK/SCHOOL
+
+DATA TYPES
+Unnamed: 0                        int64
+id                                  str
+date                                str
+hour                            float64
+temperature                     float64
+badgeType                           str
+calories                        float64
+distance                        float64
+activityType                        str
+bpm                             float64
+mindfulness_session              object
+scl_avg                         float64
+steps                           float64
+minutes_in_default_zone_1       float64
+minutes_below_default_zone_1    float64
+minutes_in_default_zone_2       float64
+minutes_in_default_zone_3       float64
+age                                 str
+gender                              str
+bmi                                 str
+step_goal                           str
+min_goal                        float64
+max_goal                        float64
+step_goal_label                     str
+ALERT                           float64
+HAPPY                           float64
+NEUTRAL                         float64
+RESTED/RELAXED                  float64
+SAD                             float64
+TENSE/ANXIOUS                   float64
+TIRED                           float64
+ENTERTAINMENT                   float64
+GYM                             float64
+HOME                            float64
+HOME_OFFICE                     float64
+OTHER                           float64
+OUTDOORS                        float64
+TRANSIT                         float64
+WORK/SCHOOL                     float64
+
+MISSING VALUES
+Unnamed: 0                           0
+id                                   0
+date                                 0
+hour                                 0
+temperature                      84731
+badgeType                       158987
+calories                           460
+distance                         66375
+activityType                    155596
+bpm                              63389
+mindfulness_session                396
+scl_avg                         159071
+steps                            66375
+minutes_in_default_zone_1       154632
+minutes_below_default_zone_1    154632
+minutes_in_default_zone_2       154632
+minutes_in_default_zone_3       154632
+age                              13412
+gender                            7579
+bmi                              13412
+step_goal                       157589
+min_goal                        157589
+max_goal                        157589
+step_goal_label                 157587
+ALERT                           154479
+HAPPY                           154479
+NEUTRAL                         154479
+RESTED/RELAXED                  154479
+SAD                             154479
+TENSE/ANXIOUS                   154479
+TIRED                           154479
+ENTERTAINMENT                   154479
+GYM                             154479
+HOME                            154479
+HOME_OFFICE                     154479
+OTHER                           154479
+OUTDOORS                        154479
+TRANSIT                         154479
+WORK/SCHOOL                     154479
+
+DUPLICATE ROWS: 0
