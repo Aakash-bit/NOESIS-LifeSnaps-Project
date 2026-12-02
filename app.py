@@ -8,6 +8,7 @@ import html
 import rdf_kg
 from rdf_tab import render_rdf_tab
 from pyvis.network import Network
+from ai.data_assistant import NOESISDataAssistant
 
 ROOT = Path(__file__).resolve().parent
 GOLD_DIR = ROOT / "data" / "gold"
@@ -246,8 +247,32 @@ except Exception as exc:
     st.error(f"Could not load Gold datasets: {exc}")
     st.stop()
 
-tab_add, tab_view, tab_pipeline, tab_graph, tab_delete = st.tabs(
-    ["➕ Add New Data", "📋 View Data", "🔄 Data Pipeline", "🕸️ RDF Knowledge Graph", "🗑️ Delete Test Data"]
+
+# Keep the full RDF graph in Streamlit's process-wide resource cache.
+# The cache key changes if either source Gold Parquet file is replaced.
+_daily_stat = DAILY_GOLD_FILE.stat()
+_hourly_stat = HOURLY_GOLD_FILE.stat()
+RDF_CACHE_KEY = (
+    f"daily:{_daily_stat.st_size}:{_daily_stat.st_mtime_ns}|"
+    f"hourly:{_hourly_stat.st_size}:{_hourly_stat.st_mtime_ns}"
+)
+
+
+@st.cache_resource(show_spinner=False)
+def _load_full_rdf_graph(cache_key: str):
+    # cache_key is intentionally part of the function signature so a changed
+    # Gold source file invalidates this in-memory graph resource.
+    return rdf_kg.load_or_build(daily_source, hourly_source)
+
+tab_add, tab_view, tab_pipeline, tab_graph, tab_delete, tab_ai = st.tabs(
+    [
+        "➕ Add New Data",
+        "📋 View Data",
+        "🔄 Data Pipeline",
+        "🕸️ RDF Knowledge Graph",
+        "🗑️ Delete Test Data",
+        "🤖 AI Assistant",
+    ]
 )
 
 with tab_add:
@@ -456,7 +481,26 @@ with tab_pipeline:
 
 
 with tab_graph:
-    render_rdf_tab(daily_source, hourly_source)
+    st.subheader("NOESIS RDF Knowledge Graph")
+
+    if st.button("Load RDF Knowledge Graph", type="primary"):
+        st.session_state["rdf_graph_requested"] = True
+
+    if st.session_state.get("rdf_graph_requested", False):
+        try:
+            with st.spinner(
+                "Loading the complete LifeSnaps RDF graph. "
+                "The first load can take several minutes; please keep this page open..."
+            ):
+                rdf_kg._SHARED_GRAPH = _load_full_rdf_graph(RDF_CACHE_KEY)
+            render_rdf_tab(daily_source, hourly_source)
+        except Exception as rdf_exc:
+            st.error(f"Could not load the complete RDF knowledge graph: {rdf_exc}")
+    else:
+        st.info(
+            "The RDF Knowledge Graph is not loaded yet. "
+            "Click the button above to explore participants and relationships."
+        )
 
 
 with tab_delete:
@@ -513,8 +557,71 @@ with tab_delete:
                 st.caption(f"Checked record key: {result['observation_key']}")
             except Exception as delete_exc:
                 st.error(f"Could not delete the selected demo record: {delete_exc}")
+with tab_ai:
+    st.subheader("NOESIS AI Data Assistant")
+    st.caption(
+        "Ask questions about the historical LifeSnaps Gold datasets. "
+        "Python analytics calculates the results; Qwen explains them."
+    )
+    st.info(
+        "The assistant currently analyses the original Gold Parquet datasets. "
+        "It does not include newly added demo records in its answers."
+    )
+
+    if "noesis_ai_messages" not in st.session_state:
+        st.session_state.noesis_ai_messages = []
+
+    with st.form("noesis_ai_question_form", clear_on_submit=True):
+        user_question = st.text_input(
+            "Your question",
+            placeholder=(
+                "Example: What is the average heart rate in the dataset?"
+            ),
+        )
+        ask_ai = st.form_submit_button("Ask NOESIS AI", type="primary")
+
+    if ask_ai:
+        if not user_question.strip():
+            st.warning("Please enter a question.")
+        else:
+            try:
+                with st.spinner("Analysing Gold data and generating an answer..."):
+                    data_assistant = NOESISDataAssistant()
+                    ai_result = data_assistant.ask(user_question.strip())
+                st.session_state.noesis_ai_messages.append(
+                    {
+                        "question": user_question.strip(),
+                        "result": ai_result,
+                    }
+                )
+            except Exception as ai_exc:
+                st.error(f"NOESIS AI could not answer this question: {ai_exc}")
+
+    if st.session_state.noesis_ai_messages:
+        st.divider()
+        st.subheader("Conversation")
+
+        for message in reversed(st.session_state.noesis_ai_messages):
+            st.markdown(f"**You:** {message['question']}")
+            st.markdown(f"**NOESIS AI:** {message['result']['answer']}")
+
+            with st.expander("View verified analytics results"):
+                st.write(
+                    f"**Python analytics tool:** "
+                    f"`{message['result']['tool_used']}`"
+                )
+                st.json(message["result"]["data"])
+
+            st.divider()
+
+        if st.button("Clear conversation", key="clear_noesis_ai_chat"):
+            st.session_state.noesis_ai_messages = []
+            st.rerun()
+
 st.divider()
 st.caption(
     "NOESIS class demo | Historical LifeSnaps + clearly labelled synthetic records | "
     "Not a medical diagnostic system."
 )
+
+

@@ -457,9 +457,16 @@ def load_or_build(daily_df, hourly_df, progress_callback=None) -> Graph:
         expected["participants"],
     )
 
-    # Fast path: metadata validates the cache without parsing it just to inspect counts.
+    # Fast path: compare only the expected signature fields.
+    # Ignore additional metadata such as cache_file and cache_size_bytes.
+    metadata_matches = (
+            metadata is not None
+            and all(metadata.get(key) == value for key, value in expected.items())
+    )
+
     cache_path = DATA_NT if DATA_NT.exists() and DATA_NT.stat().st_size else DATA_TTL
-    if cache_path.exists() and cache_path.stat().st_size and metadata == expected:
+
+    if cache_path.exists() and cache_path.stat().st_size and metadata_matches:
         if progress_callback:
             progress_callback(0.05, "Matching RDF cache found; loading graph…")
         cached = _parse_data_cache()
@@ -980,3 +987,4 @@ def subgraph_html(g: Graph, pid: str, max_days: int = 3, height: str = "620px") 
                     '"edges":{"font":{"size":9,"align":"middle"},"arrows":{"to":{"enabled":true}}},'
                     '"nodes":{"font":{"size":11}}}')
     return net.generate_html()
+
