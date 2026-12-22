@@ -58,3 +58,5 @@ uvicorn==0.54.0
 watchdog==7.1.0
 wcwidth==0.9.4
 websockets==17.4
+ollama
+python-dotenv

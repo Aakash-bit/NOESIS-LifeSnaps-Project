@@ -20,7 +20,8 @@ class NOESISLLMClient:
                 think=False,
                 options={
                     "temperature": AIConfig.TEMPERATURE,
-                    "num_predict": 8000
+                    "num_predict": 1500,
+                    "num_ctx": 8192
                 }
             )
 
